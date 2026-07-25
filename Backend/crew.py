@@ -48,11 +48,11 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
 
     if conversation:
 
-       recent_messages = conversation["messages"][-8:]
+       recent_messages = conversation["messages"][-4:]
 
        previous_conversation = "\n".join(
     [
-        f"{msg['role'].capitalize()}: {msg['content']}"
+        f"{msg['role'].capitalize()}: {' '.join(msg['content'].split()[:50])}"
         for msg in recent_messages
     ]
         )
@@ -77,7 +77,7 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
     # -----------------------------
     student_profile = memory.get_profile()
 
-    previous_learning = memory.get_learning_history()
+    previous_learning = memory.get_learning_history()[-4:]
 
     # -----------------------------
     # Router Task
@@ -159,7 +159,7 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
                 verbose=True
             )
 
-            results.append(str(assessment_crew.kickoff()))
+            results.append(str("📊 **Assessment**\n\n" + str(assessment_crew.kickoff())))
 
         # ------------------------------------
         # Tutor Agent
@@ -188,7 +188,7 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
 
             memory.update_learning_history(topic=topic)
 
-            results.append(response)
+            results.append("📖 **Tutor**\n\n" + response)
 
         # ------------------------------------
         # Planner Agent
@@ -220,7 +220,7 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
                 plan=response
             )
 
-            results.append(response)
+            results.append("📅 **Study Plan**\n\n" + response)
 
         # ------------------------------------
         # Quiz Agent
@@ -252,7 +252,7 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
                 quiz=response
             )
 
-            results.append(response)
+            results.append("📝 **Quiz**\n\n" + response)
 
         # ------------------------------------
         # Unknown Agent

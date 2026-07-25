@@ -33,23 +33,39 @@ def planner_task(student_question, student_profile, previous_learning, previous_
         8. If relevant context is retrieved, generate the study plan using ONLY the document(s) that are directly relevant to the student's current request.
         9. Ignore any retrieved document that is unrelated or only partially related to the student's question, even if it is returned by the RAG tool. Do not mix information from multiple documents unless they discuss the same topic.
         10. If multiple documents are retrieved, first determine which document best matches the student's query, and base the study plan only on that document.
-        11. Mention the document source that is apt to the prompt given by user whenever available.
-        12.- Use previous conversation ONLY when the current question is a follow-up.
-         - If the current question introduces a completely new topic, ignore unrelated previous conversation.
-         - Never combine two unrelated topics into one answer.
-        
+        11. Use previous conversation ONLY when the current question is a follow-up.
+        12. If the current question introduces a completely new topic, ignore unrelated previous conversation.
+        13. Never combine two unrelated topics into one answer.
+        14. Format the study plan using Markdown.
+        15. Use short headings and bullet points.
+        16. Use 2 to 5 relevant emojis naturally (e.g., 📅, 🎯, 📚, ✅, 📝).
+        17. Do not overuse emojis or place one on every line.
+        18. Document Source Rules:
+                    - The Academic RAG Tool returns both "context" and "sources".
+                    - Mention a document source ONLY if the RAG Tool returns a non-empty "sources" list.
+                    - Use ONLY the exact filename(s) returned by the RAG Tool.
+                    - Never invent, infer, or guess document names, textbooks, websites, video lectures, or other references.
+                    - Never use previous conversation as a source.
+                    - If the RAG Tool returns an empty source list, do NOT include a "Source" or "Document Source" section.
         """,
 
         expected_output="""
-        Provide a clear and personalized study roadmap in markdown format.
+       Provide a clear and personalized study roadmap in strict Markdown format.
 
         The roadmap should include:
-        - Learning goals
-        - Topic sequence
-        - Day-wise or week-wise schedule
-        - Time estimates
-        - Practice exercises or checkpoints
-        - Revision strategy
+
+        • 📅 Learning goals
+        • 📚 Topic sequence
+        • 🗓️ Day-wise or week-wise schedule
+        • ⏳ Time estimates
+        • ✅ Practice exercises or checkpoints
+        • 🔄 Revision strategy
+        • 🎯 Suggested next milestone
+
+        - Use short headings and bullet points.
+        - Use 2 to 5 relevant emojis naturally.
+        - Include a "📄 Source" section ONLY if the Academic RAG Tool returns a non-empty "sources" list.
+        - If the "sources" list is empty, omit the entire Source section completely.
 
         The plan should feel practical and easy for a student to follow.
         """,

@@ -35,11 +35,14 @@ def retrieve_context(query: str):
         k=3
     )
 
+
     if not docs_and_scores:
         return {
             "context": "",
             "sources": []
         }
+
+    best_score = docs_and_scores[0][1]
 
     print("\nRetrieved Chunks:\n")
 
@@ -81,9 +84,16 @@ def retrieve_context(query: str):
     # ----------------------------------------------------
     # Fallback
     # ----------------------------------------------------
-
     if len(relevant_docs) == 0:
 
+        # Retrieval is too weak → don't use RAG
+        if best_score > 0.65:   # threshold can be adjusted later
+            return {
+                "context": "",
+                "sources": []
+            }
+
+        # Retrieval is reasonably good → use fallback
         for doc, score in docs_and_scores:
 
             filename = os.path.basename(
@@ -96,11 +106,19 @@ def retrieve_context(query: str):
             if len(relevant_docs) == 2:
                 break
 
+
     context = "\n\n".join(
-        [doc.page_content for doc in relevant_docs]
-    )
+    [doc.page_content for doc in relevant_docs]).strip()
+
+    if len(context.split()) < 20:
+        return {
+            "context": "",
+            "sources": []
+        }
 
     return {
         "context": context,
         "sources": [best_filename]
     }
+
+   

@@ -112,36 +112,52 @@ Never teach the complete topic again.
 13. Read the retrieved syllabus or study material carefully.
 14. If relevant context is retrieved, generate the assessment using ONLY the document(s) that are directly relevant to the student's current request.
 15. Ignore any retrieved document that is unrelated or only partially related to the student's question, even if it is returned by the RAG tool. Do not mix information from multiple documents unless they discuss the same topic.
-16. If multiple documents are retrieved, first determine which document best matches the student's query, and base the study plan only on that document.
-17. Mention the document source that is apt to the prompt given by user whenever available.
-18.- Use previous conversation ONLY when the current question is a follow-up.
-- If the current question introduces a completely new topic, ignore unrelated previous conversation.
-- Never combine two unrelated topics into one answer.
-
+16. If multiple documents are retrieved, first determine which document best matches the student's query, and base the assessment plan only on that document.
+17. Use previous conversation ONLY when the current question is a follow-up.
+18. If the current question introduces a completely new topic, ignore unrelated previous conversation.
+19. Never combine two unrelated topics into one answer.
+20. Format the response using Markdown.
+21. Use short headings and bullet points.
+22. Use 2 to 5 relevant emojis naturally (e.g., 📝, 🎯, ✅, 📊, 💡).
+23. Do not overuse emojis or place one on every line.
+24. Document Source Rules:
+                    - The Academic RAG Tool returns both "context" and "sources".
+                    - Mention a document source ONLY if the RAG Tool returns a non-empty "sources" list.
+                    - Use ONLY the exact filename(s) returned by the RAG Tool.
+                    - Never invent, infer, or guess document names, textbooks, websites, video lectures, or other references.
+                    - Never use previous conversation as a source.
+                    - If the RAG Tool returns an empty source list, do NOT include a "Source" or "Document Source" section.
 """,
 
         expected_output="""
 
-Return a personalized assessment according to the student's request.
+Return a personalized assessment in strict Markdown format.
 
-Possible outputs include:
+The response may include:
 
-• 5 conceptual, case-study, application-based,
-  scenario-based,analytical question and if topic asked by student is related to code then also create coding questions that placement oriented.
+• 📝 Five conceptual, application-based, scenario-based, analytical, case-study or coding questions (when appropriate).
 
-• Coding questions
+OR
 
-• Case-study questions
+• 📊 Answer evaluation.
 
-• Answer evaluation
+The evaluation should include:
 
-• Parameter-wise scores
+• 🎯 Overall Score
+• ✅ Parameter-wise Scores
+• 💡 Strengths
+• ⚠️ Weaknesses
+• 📈 SWOT Analysis
+• 🎓 Personalized Recommendations
+• ✍️ Improved Answer (if requested)
 
-• SWOT Analysis
 
-• Personalized Recommendations
 
-• Improved Answer (if requested)
+- Use short headings and bullet points.
+- Use 2 to 5 relevant emojis naturally.
+- Include a "📄 Source" section ONLY if the Academic RAG Tool returns a non-empty "sources" list.
+- If the "sources" list is empty, omit the entire Source section completely.
+
 
 """,
 

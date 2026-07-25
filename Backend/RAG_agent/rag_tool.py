@@ -21,3 +21,4 @@ def rag_tool(question:str):
         "context": result["context"],
         "sources": result["sources"]
          }
+     

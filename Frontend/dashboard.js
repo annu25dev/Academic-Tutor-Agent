@@ -62,7 +62,7 @@ async function askQuestion() {
     console.log("5");
 
     responseText.innerHTML =
-        "<em>AI Teacher is thinking...</em>";
+        "<em>🤖AI Teacher is thinking💭...</em>";
 
     console.log("6");
 

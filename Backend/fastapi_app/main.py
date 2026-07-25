@@ -2,7 +2,6 @@
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from patches.groq_patch import apply_patch
 apply_patch()
@@ -82,6 +81,7 @@ def handle_chat(request: StudentRequest):
         print("Question:", request.question)
         print("="*50)
 
+        
         result = run_academic_tutor(
             student_id=request.student_id,
             session_id=request.session_id,
@@ -94,6 +94,15 @@ def handle_chat(request: StudentRequest):
         }
 
     except Exception as e:
+        error_message=str(e).lower()
+        if ("rate limit" in error_message
+           or "tokens per minute" in error_message
+           or "too many requests" in error_message
+           or "429" in error_message):
+            
+            return{"status":"error",
+                   "response": "🤖The AI tutor is temporarily unavailable due to usage limits. Please try again in 5 minutes."
+                   }
         import traceback
         traceback.print_exc()
 
