@@ -21,8 +21,7 @@ const profile = JSON.parse(
 
 if (profile) {
 
-    document.querySelector(".top-bar h1").innerHTML =
-        `Hello, ${profile.name} 👋`;
+    document.getElementById("student").textContent = profile.name;
 
 }
 

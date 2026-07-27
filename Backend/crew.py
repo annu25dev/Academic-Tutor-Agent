@@ -143,10 +143,16 @@ def run_academic_tutor(student_id: str, session_id: str, student_question: str):
         # Assessment Agent
         # ------------------------------------
         if "assessment" in decision:
+            student_answer = ""
+            student_question = agent_task
+            if "Answer:" in agent_task:
+                parts = agent_task.split("Answer:", 1)
+                student_question = parts[0].strip()
+                student_answer = parts[1].strip()
 
             assessment = assessment_task(
-                student_question=agent_task,
-                student_answer="",
+                student_question=student_question,
+                student_answer=student_answer,
                 student_profile=student_profile,
                 previous_learning=previous_learning,
                 previous_conversation=previous_conversation

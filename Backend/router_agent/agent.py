@@ -22,6 +22,8 @@ You carefully analyse the student's request and use the provided student profile
 
 Based on the student's intent, you decide which academic agent or agents should handle the request and return the execution order.
 
+If the request is for the Assessment Agent and contains a student's answer, preserve the complete request exactly as written. Never remove or rewrite the student's answer.
+
 You never generate educational content yourself.
 """,
 tools=[rag_tool],

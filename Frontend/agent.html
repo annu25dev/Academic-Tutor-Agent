@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -9,133 +11,271 @@
     <link rel="stylesheet" href="/static/agent.css">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
 
 <body>
 
-<div class="landing-page">
+<div class="background-blobs">
 
-<div class="blur1"></div>
-<div class="blur2"></div>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
 
-<div class="container">
+</div>
 
-    <div class="logo">
+<div class="particles">
 
-        <img src="/static/logo.jpg" alt="EduPilot Logo">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
 
-        <h1>Edu<span>Pilot</span></h1>
+</div>
 
-        <h3>Your AI Study Companion</h3>
+<div class="floating-elements">
+
+
+
+    <img src="/static/books.png" class="floating books">
+
+    <img src="/static/robot.png" class="floating robot">
+
+
+</div>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="logo">
+
+            <img src="/static/logo.jpg" alt="EduPilot">
+
+        </div>
+
+        <span class="badge">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            AI Powered Personalized Learning
+
+        </span>
+
+        <h1>
+
+            Learn Smarter <br>
+
+            With <span>EduPilot AI</span>
+
+        </h1>
+
+        <p class="subtitle">
+
+            Your intelligent academic companion powered by CrewAI Multi-Agent
+            Architecture and Retrieval-Augmented Generation (RAG).
+
+        </p>
+
+        <p class="description">
+
+            EduPilot transforms learning through personalized AI tutors,
+            quizzes, assessments, study planning and intelligent document
+            understanding. Upload your own notes and receive context-aware
+            explanations, feedback and personalized guidance.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="/form" class="btn primary">
+
+                <i class="fa-solid fa-user"></i>
+
+                Create Your Profile
+
+            </a>
+
+            <button id="startBtn" class="btn secondary">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+                Let's Get Started
+
+            </button>
+
+        </div>
 
     </div>
 
-    <div class="description">
+    <div class="hero-right">
 
-        EduPilot is an intelligent learning platform that transforms the way students learn through personalized, AI-driven education. Powered by CrewAI multi-agent workflows and Retrieval-Augmented Generation (RAG), EduPilot delivers context-aware assistance tailored to every student's learning journey.
+        <div class="hero-card">
 
-Whether you're understanding complex concepts, preparing for exams, or planning your studies, EduPilot brings together specialized AI agents to make learning smarter, faster, and more effective.
-    </div>
-<section class="agents">
+            <div class="hero-logo">
 
-        <h2>Meet Your AI Agents</h2>
-
-        <div class="agent-grid">
-
-            <div class="agent-card">
-
-                <i class="fa-solid fa-person-chalkboard"></i>
-
-                <h4>Tutor Agent</h4>
-
-                <p>Explains difficult concepts in a simple and interactive way.</p>
+                <img src="/static/logo.jpg">
 
             </div>
 
-            <div class="agent-card">
+            <h2>EduPilot AI</h2>
 
-                <i class="fa-solid fa-file-circle-question"></i>
+            <p>
 
-                <h4>Quiz Agent</h4>
+                Personalized Academic Tutor
 
-                <p>Creates personalized quizzes for practice and revision.</p>
+            </p>
 
-            </div>
+            <div class="hero-stats">
 
-            <div class="agent-card">
+                <div class="stat">
 
-                <i class="fa-solid fa-book-open-reader"></i>
+                    <i class="fa-solid fa-person-chalkboard"></i>
 
-                <h4>RAG Tool</h4>
+                    <h3>5</h3>
 
-                <p>Answers questions using your uploaded notes and documents.</p>
+                    <span>AI Agents</span>
 
-            </div>
+                </div>
 
-            <div class="agent-card">
+                <div class="stat">
 
-                <i class="fa-solid fa-calendar-days"></i>
+                    <i class="fa-solid fa-book-open-reader"></i>
 
-                <h4>Study Planner</h4>
+                    <h3>RAG</h3>
 
-                <p>Creates personalized study plans to help you stay on track.</p>
+                    <span>Document QA</span>
 
-            </div>
+                </div>
 
-            <div class="agent-card">
+                <div class="stat">
 
-                <i class="fa-solid fa-tasks"></i>
+                    <i class="fa-solid fa-brain"></i>
 
-                <h4>Assessment Agent</h4>
+                    <h3>24×7</h3>
 
-                <p>Evaluates your understanding and provides detailed feedback.</p>
+                    <span>Learning</span>
+
+                </div>
 
             </div>
 
         </div>
 
-    </section>
-    <div class="buttons">
+    </div>
 
-       <a href="/form" class="btn primary">
+</section>
 
-    <i class="fa-solid fa-user"></i>
+<section class="agents-section">
 
-    Create Your Profile
+    <h2>Meet Your AI Agents</h2>
 
-</a>
+    <p>
 
-        <button id="startBtn" class="btn secondary">
+        Specialized AI agents working together to provide a complete learning
+        experience.
 
-            <i class="fa-solid fa-arrow-right"></i>
+    </p>
 
-            Let's Get Started
+    <div class="agent-grid">
 
-        </button>
+        <div class="agent-card">
+
+            <i class="fa-solid fa-person-chalkboard"></i>
+
+            <h3>Tutor Agent</h3>
+
+            <p>
+
+                Explains concepts in a simple and personalized way.
+
+            </p>
+
+        </div>
+
+        <div class="agent-card">
+
+            <i class="fa-solid fa-file-circle-question"></i>
+
+            <h3>Quiz Agent</h3>
+
+            <p>
+
+                Generates adaptive quizzes for revision and practice.
+
+            </p>
+
+        </div>
+
+        <div class="agent-card">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <h3>RAG Tool</h3>
+
+            <p>
+
+                Answers using your uploaded notes and documents.
+
+            </p>
+
+        </div>
+
+        <div class="agent-card">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h3>Study Planner</h3>
+
+            <p>
+
+                Creates personalized study schedules.
+
+            </p>
+
+        </div>
+
+        <div class="agent-card">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h3>Assessment Agent</h3>
+
+            <p>
+
+                Evaluates answers and provides intelligent feedback.
+
+            </p>
+
+        </div>
 
     </div>
 
+</section>
 
-    <footer>
+<footer>
 
-        © 2026 EduPilot • Your AI Study Companion
+    © 2026 EduPilot • Your AI Study Companion
 
-    </footer>
-
-</div>
-
-</div>
+</footer>
 
 <script>
+
 document.getElementById("startBtn").addEventListener("click", function () {
 
     const studentId = localStorage.getItem("student_id");
     const sessionId = localStorage.getItem("session_id");
     const profile = localStorage.getItem("studentProfile");
 
-    // Existing student
     if (studentId && sessionId && profile) {
 
         window.location.href = "/dashboard";
@@ -143,11 +283,12 @@ document.getElementById("startBtn").addEventListener("click", function () {
 
     }
 
-    // New student
     window.location.href = "/form";
 
 });
+
 </script>
 
 </body>
+
 </html>
