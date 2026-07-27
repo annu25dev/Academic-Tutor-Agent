@@ -14,11 +14,102 @@ font-family:Arial, Helvetica, sans-serif;
 
 body{
 
-background:#020617;
+    background:
+        radial-gradient(circle at top left,
+        rgba(139,92,246,.18),
+        transparent 35%),
 
-color:#f8fafc;
+        radial-gradient(circle at top right,
+        rgba(34,211,238,.15),
+        transparent 30%),
+
+        radial-gradient(circle at bottom right,
+        rgba(209,131,201,.15),
+        transparent 35%),
+
+        linear-gradient(
+            180deg,
+            #020617,
+            #08101f
+        );
+
+    color:white;
+
+    overflow-x:hidden;
+
+    position:relative;
 
 }
+/* ===================================
+   Animated Background Blobs
+=================================== */
+
+.background-blobs{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-5;
+
+}
+
+.blob{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(130px);
+
+    opacity:.25;
+
+}
+
+.blob1{
+
+    width:420px;
+    height:420px;
+
+    background:#8B5CF6;
+
+    top:-150px;
+    left:-150px;
+
+    animation:blob1 16s ease-in-out infinite;
+
+}
+
+.blob2{
+
+    width:480px;
+    height:480px;
+
+    background:#ee81f2;
+
+    right:-180px;
+    top:100px;
+
+    animation:blob2 18s ease-in-out infinite;
+
+}
+
+.blob3{
+
+    width:450px;
+    height:450px;
+
+    background:#D183C9;
+
+    left:35%;
+    bottom:-180px;
+
+    animation:blob3 20s ease-in-out infinite;
+
+}
+
 
 
 
@@ -435,4 +526,149 @@ margin-bottom:20px;
 
 margin-top:10px;
 
+}
+/* ==========================
+   Glowing Particles
+========================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.particles span{
+
+    position:absolute;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#22D3EE;
+
+    box-shadow:
+        0 0 8px #22D3EE,
+        0 0 18px #22D3EE,
+        0 0 30px rgba(34,211,238,.6);
+
+    animation:particleFloat 12s linear infinite;
+
+    opacity:.75;
+
+}
+.particles span:nth-child(1){
+left:8%;
+top:12%;
+animation-duration:14s;
+}
+
+.particles span:nth-child(2){
+left:18%;
+top:72%;
+animation-duration:17s;
+}
+
+.particles span:nth-child(3){
+left:32%;
+top:25%;
+animation-duration:12s;
+}
+
+.particles span:nth-child(4){
+left:48%;
+top:82%;
+animation-duration:18s;
+}
+
+.particles span:nth-child(5){
+left:60%;
+top:18%;
+animation-duration:13s;
+}
+
+.particles span:nth-child(6){
+left:74%;
+top:58%;
+animation-duration:16s;
+}
+
+.particles span:nth-child(7){
+left:86%;
+top:24%;
+animation-duration:15s;
+}
+
+.particles span:nth-child(8){
+left:92%;
+top:76%;
+animation-duration:19s;
+}
+
+.particles span:nth-child(9){
+left:12%;
+top:48%;
+animation-duration:11s;
+}
+
+.particles span:nth-child(10){
+left:42%;
+top:8%;
+animation-duration:17s;
+}
+
+.particles span:nth-child(11){
+left:68%;
+top:88%;
+animation-duration:14s;
+}
+
+.particles span:nth-child(12){
+left:82%;
+top:40%;
+animation-duration:15s;
+}
+@keyframes particleFloat{
+
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:.2;
+    }
+
+    25%{
+        opacity:.9;
+    }
+
+    50%{
+        transform:translateY(-35px) scale(1.4);
+        opacity:1;
+    }
+
+    75%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-70px) scale(.8);
+        opacity:.15;
+    }
+
+}
+
+.particles span:nth-child(3n){
+    background:#8B5CF6;
+    box-shadow:0 0 18px #8B5CF6;
+}
+
+.particles span:nth-child(3n+1){
+    background:#22D3EE;
+    box-shadow:0 0 18px #22D3EE;
+}
+
+.particles span:nth-child(3n+2){
+    background:#D183C9;
+    box-shadow:0 0 18px #D183C9;
 }
